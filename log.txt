@@ -1,0 +1,26 @@
+# Project Log — laravel-intermediate-task-list
+
+## 2026-12-15
+
+### Commits
+
+**dc9b1d0** — Upgrade Spring Boot 2.2.4 → 2.5.6
+- Updated pom.xml parent version
+- Compile verified, no code changes needed
+
+**4b423ea** — Replace hardcoded DB credentials with environment variables
+- application.properties: hardcoded `192.168.1.20:5432`, `vasi`/`pass` → `${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:taskdb}`, `${DB_USER:postgres}`, `${DB_PASSWORD:postgres}`
+- .env.example: replaced `POSTGRES_PASSWORD=ADD_PASSWORD_HERE` with full set of DB env vars
+
+### Issues identified (remaining)
+
+1. ✅ Жёстко закодированный адрес БД — fixed in 4b423ea
+2. ✅ Жёстко закодированные креды — fixed in 4b423ea
+3. `@Autowired` on field + constructor in DatabaseUserDetailsService — mixed style
+4. `@PreAuthorize` uses hardcoded bean name `@taskServiceImpl`
+5. No unit/integration tests (only empty contextLoads)
+6. `login.html` references `/password/reset` — no such controller
+7. `SeedDatabaseCommandRunner` hardcodes user credentials
+8. Spring Boot 2.2.4 → 2.5.6 — done
+9. `User` orphanRemoval vs direct Task delete — potential inconsistency
+10. `@Autowired` unnecessary on constructor in DatabaseUserDetailsService (field already annotated)
