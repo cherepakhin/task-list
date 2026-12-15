@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(sleep *)",
+      "Bash(mvn *)",
+      "Bash(/home/vasi/temp/tailwind_css/blog-example-code/laravel-intermediate-task-list/./mvnw *)",
+      "Bash(/home/vasi/temp/tailwind_css/blog-example-code/laravel-intermediate-task-list/mvnw *)",
+      "Bash(psql *)",
+      "Bash(lsof *)",
+      "Bash(kill *)",
+      "Bash(./mvnw *)"
+    ]
+  },
+  "$version": 4
+}
