@@ -44,7 +44,7 @@ public class TaskController {
     }
 
     @DeleteMapping("/{taskId}")
-    @PreAuthorize("@taskServiceImpl.getTask(#taskId).orElse(null)?.user.id == #userDetails.id")
+    @PreAuthorize("@taskService.isTaskOwner(#taskId, #userDetails.id)")
     public String destroy(@AuthenticationPrincipal ApplicationUserDetails userDetails,
                           @PathVariable("taskId") Integer taskId) {
 

@@ -11,4 +11,6 @@ public interface TaskService {
     Optional<Task> getTask(int taskId);
 
     void deleteTask(Integer taskId);
+
+    boolean isTaskOwner(Integer taskId, Integer userId);
 }

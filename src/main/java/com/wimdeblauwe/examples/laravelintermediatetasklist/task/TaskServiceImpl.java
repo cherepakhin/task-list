@@ -44,4 +44,11 @@ public class TaskServiceImpl implements TaskService {
     public void deleteTask(Integer taskId) {
         repository.deleteById(taskId);
     }
+
+    @Override
+    public boolean isTaskOwner(Integer taskId, Integer userId) {
+        return repository.findById(taskId)
+                         .map(task -> task.getUser().getId().equals(userId))
+                         .orElse(false);
+    }
 }
