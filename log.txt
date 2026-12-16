@@ -24,7 +24,7 @@
 2. ✅ Жёстко закодированные креды — fixed in 4b423ea
 3. ✅ `@Autowired` в DatabaseUserDetailsService — skipped (уже корректно)
 4. ✅ `@PreAuthorize` хардкод бина — fixed in dc3799c
-5. Нет unit/integration тестов (только пустой contextLoads)
+5. ✅ Нет unit/integration тестов — fixed in fd541eb (14 тестов: TaskServiceImplTest, UserServiceImplTest, H2 context test)
 6. `login.html` ссылается на `/password/reset` — нет такого контроллера
 7. `SeedDatabaseCommandRunner` хардкодит учётные данные пользователя
 8. `User` orphanRemoval vs прямое удаление Task — потенциальная несогласованность
