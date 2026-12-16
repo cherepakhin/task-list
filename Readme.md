@@ -59,6 +59,14 @@ SERVER_ADDRESS=0.0.0.0 SERVER_PORT=9090 java -jar target/laravel-intermediate-ta
 
 `SERVER_ADDRESS=0.0.0.0` — слушать все сетевые интерфейсы; `SERVER_ADDRESS=192.168.1.10` — привязаться к конкретному интерфейсу.
 
+**Запуск на другом базовом пути** — `SERVER_SERVLET_CONTEXT_PATH`:
+
+```bash
+SERVER_ADDRESS=0.0.0.0 SERVER_PORT=9090 SERVER_SERVLET_CONTEXT_PATH=/tasklist java -jar target/laravel-intermediate-task-list-0.0.1.jar
+```
+
+Все эндпоинты станут доступны по пути `/tasklist/...`: `/tasklist/login`, `/tasklist/tasks`, `/tasklist/validation`.
+
 User/pass для входа в приложение: `user/pass`.
 
 [http://vasi-note:9090](http://vasi-note:9090)
