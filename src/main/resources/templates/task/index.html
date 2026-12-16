@@ -5,8 +5,7 @@
       layout:decorate="~{layouts/app}">
 <body>
 <div layout:fragment="content">
-    <div class="panel-body">
-
+    <div class="container">
         <!-- New Task Form -->
         <form th:action="@{/tasks}" method="POST" class="form-horizontal" th:object="${createTaskParameters}">
 
