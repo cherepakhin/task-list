@@ -27,4 +27,4 @@
 5. ✅ Нет unit/integration тестов — fixed in fd541eb (14 тестов: TaskServiceImplTest, UserServiceImplTest, H2 context test)
 6. ✅ Ссылка на `/password/reset` — fixed in 79a1a11 (удалена из login.html)
 7. ✅ Хардкод учётных данных SeedDatabaseCommandRunner — fixed in ff58afe (seed.user.name, seed.user.email, seed.user.password)
-8. `User` orphanRemoval vs прямое удаление Task — потенциальная несогласованность
+8. ✅ orphanRemoval vs прямое удаление Task — fixed in 09e952e (убран orphanRemoval, оставлен PERSIST только)
