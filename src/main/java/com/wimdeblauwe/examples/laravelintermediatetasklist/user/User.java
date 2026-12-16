@@ -16,8 +16,7 @@ public class User {
     private String email;
     private String password;
     @OneToMany(mappedBy = "user",
-            cascade = CascadeType.ALL,
-            orphanRemoval = true)
+            cascade = CascadeType.PERSIST)
     private Set<Task> tasks = new HashSet<>();
 
     protected User() {
