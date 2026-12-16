@@ -1,0 +1,185 @@
+# Protocol: Session with GigaCode
+
+## Session Start
+**Date:** 2026-12-15
+**Project:** laravel-intermediate-task-list
+**Working Directory:** /home/vasi/prog/java/spring_mvc/laravel-intermediate-task-list
+
+---
+
+## User Request 1: Проверка проекта
+**User:** "проверь проект и ПОКАЗЫВАЙ подробно что делаешь"
+
+**Actions:**
+- Read pom.xml, docker-compose.yaml, .gitignore
+- Listed all source files under src/
+- Read all Java source files (26 files)
+- Read all template files (5 files)
+- Read configuration files (application.properties, .env.example, run.sh)
+
+**Findings:**
+- Project: Laravel Task List port to Spring Boot 2.2.4 + Java 11
+- Stack: Spring Boot 2.2.4, PostgreSQL 12, Spring Data JPA, Flyway, Thymeleaf, Spring Security
+- Architecture: 3 packages (task, user, infrastructure/security)
+- Issues identified:
+  1. Hardcoded DB address (192.168.1.20)
+  2. Hardcoded DB credentials (vasi/pass)
+  3. Mixed @Autowired style in DatabaseUserDetailsService
+  4. @PreAuthorize uses hardcoded bean name @taskServiceImpl
+  5. No unit/integration tests (only empty contextLoads)
+  6. login.html references /password/reset (no such controller)
+  7. SeedDatabaseCommandRunner hardcodes user credentials
+  8. User orphanRemoval vs direct Task delete inconsistency
+
+---
+
+## User Request 2: Upgrade to Spring Boot 2.5.6
+**User:** "исправь нв Spring Boot 2.5.6"
+
+**Action:**
+- Edited pom.xml: changed parent version from `2.2.4.RELEASE` to `2.5.6`
+- Compiled successfully, no code changes needed
+
+**Commit:** `dc9b1d0` — Upgrade Spring Boot 2.2.4 → 2.5.6
+
+---
+
+## User Request 3: Fix issues one by one with commits
+**User:** "теперь исправляй по одному пункту, после каждого делай commit, лог размышлений и общения с ИИ записывай в log.txt в корне проекта"
+
+### Issue 1 & 2: Hardcoded DB credentials
+**Action:**
+- application.properties: replaced hardcoded `192.168.1.20:5432`, `vasi`/`pass` with env vars
+- .env.example: added DB_HOST, DB_PORT, DB_NAME, DB_USER, DB_PASSWORD, POSTGRES_PASSWORD
+
+**Commit:** `4b423ea` — Replace hardcoded DB credentials with environment variables
+
+### Issue 3: Mixed @Autowired style
+**Action:** Skipped — code was already correct (@Autowired only on constructor, field is final)
+
+### Issue 4: @PreAuthorize hardcoded bean name
+**Action:**
+- TaskService: added `isTaskOwner(Integer taskId, Integer userId)` method
+- TaskServiceImpl: implemented `isTaskOwner`
+- TaskController: changed `@PreAuthorize("@taskServiceImpl.getTask(#taskId)...")` to `@PreAuthorize("@taskService.isTaskOwner(#taskId, #userDetails.id)")`
+- pom.xml: added `spring-boot-starter-validation` (required since SB 2.3+)
+
+**Commit:** `dc3799c` — Replace hardcoded @PreAuthorize bean name + add validation starter
+
+### Issue 5: No unit tests
+**Action:**
+- Created TaskServiceImplTest (10 tests): createTask, getTasksByUser, getTask, deleteTask, isTaskOwner + negative scenarios
+- Created UserServiceImplTest (3 tests): createUser with password encoding, getUser exist/not found
+- Updated LaravelIntermediateTaskListApplicationTests: switched to H2 in-memory for context test
+- Added H2 dependency to pom.xml for testing
+
+**Tests:** 14 tests, all passing
+
+**Commit:** `fd541eb` — Add unit tests: TaskServiceImplTest (10 tests), UserServiceImplTest (3 tests), Application context test with H2
+
+### Issue 6: /password/reset link
+**Action:**
+- Removed `<a class="btn btn-link" th:href="@{/password/reset}">Forgot Your Password?</a>` from login.html
+
+**Commit:** `79a1a11` — Remove broken /password/reset link from login.html
+
+### Issue 7: SeedDatabaseCommandRunner hardcoded credentials
+**Action:**
+- Added @Value annotations for seed.user.name, seed.user.email, seed.user.password with defaults
+- Updated .env.example with SEED_USER_NAME, SEED_USER_EMAIL, SEED_USER_PASSWORD
+
+**Commit:** `ff58afe` — Make SeedDatabaseCommandRunner credentials configurable via seed.user.* properties
+
+### Issue 8: User orphanRemoval vs direct Task delete
+**Action:**
+- User.java: changed `cascade = CascadeType.ALL, orphanRemoval = true` to `cascade = CascadeType.PERSIST`
+- Rationale: deletion is done directly via repository.deleteById(taskId), not through JPA cascade
+
+**Commit:** `09e952e` — Fix User/Task cascade: remove orphanRemoval, use PERSIST only
+
+---
+
+## User Request 4: Add Tasks button to navbar
+**User:** "добавь кнопку для /tasks в верхнюю панель , если авторизация пройдена"
+
+**Action:**
+- Added `<li><a th:href="@{/tasks}"><i class="fa fa-btn fa-tasks"></i>Tasks</a></li>` to left navbar in app.html
+
+**Commit:** `60fab3c` — Add Tasks button to navbar linking to /tasks
+
+---
+
+## User Request 5: DELETE task error
+**User:** "при удалении task ошибка"
+
+**Error:** `Servlet.service() for servlet [dispatcherServlet] ... Request processing failed`
+
+**Root cause:** CSRF token missing in DELETE form. Spring Boot 2.5.x has CSRF protection enabled by default.
+
+**Action:**
+- task/index.html: added `<input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>` to delete form
+
+**Commit:** `bf890a8` — Fix DELETE /tasks/{id} CSRF error: add hidden CSRF token to delete form
+
+---
+
+## User Request 6: @PreAuthorize still failing
+**User:** "все равно ошибка: ... No bean named 'taskService' available"
+
+**Error:** `org.springframework.beans.factory.NoSuchBeanDefinitionException: No bean named 'taskService' available`
+
+**Root cause:** Class `TaskServiceImpl` was annotated with `@Service` without explicit name, so Spring registered it as `taskServiceImpl` (camelCase). SpEL `@taskService` couldn't find it.
+
+**Action:**
+- TaskServiceImpl.java: changed `@Service` to `@Service("taskService")`
+
+**Commit:** `d535dbe` — Fix @PreAuthorize bean name: add @Service('taskService') to TaskServiceImpl
+
+---
+
+## User Request 7: Write protocol to file
+**User:** "весь пртокол обмена с opencode (запросы и ответы) запиши в файл protocol.txt"
+
+**Action:** Creating this protocol.txt file
+
+---
+
+## Summary of all commits
+
+| Commit | Message |
+|--------|---------|
+| dc9b1d0 | Upgrade Spring Boot 2.2.4 → 2.5.6 |
+| 4b423ea | Replace hardcoded DB credentials with environment variables |
+| dc3799c | Replace hardcoded @PreAuthorize bean name + add validation starter |
+| fd541eb | Add unit tests: TaskServiceImplTest (10 tests), UserServiceImplTest (3 tests), Application context test with H2 |
+| 79a1a11 | Remove broken /password/reset link from login.html |
+| ff58afe | Make SeedDatabaseCommandRunner credentials configurable via seed.user.* properties |
+| 09e952e | Fix User/Task cascade: remove orphanRemoval, use PERSIST only |
+| 60fab3c | Add Tasks button to navbar linking to /tasks |
+| bf890a8 | Fix DELETE /tasks/{id} CSRF error: add hidden CSRF token to delete form |
+| d535dbe | Fix @PreAuthorize bean name: add @Service('taskService') to TaskServiceImpl |
+
+Total: 10 commits
+
+## Test results
+All 14 tests passing:
+- TaskServiceImplTest: 10 tests
+- UserServiceImplTest: 3 tests
+- LaravelIntermediateTaskListApplicationTests: 1 test (H2 in-memory)
+
+## Files modified
+- pom.xml (version, dependencies)
+- src/main/resources/application.properties (env vars)
+- src/main/resources/templates/login.html (removed link)
+- src/main/resources/templates/task/index.html (CSRF token)
+- src/main/resources/templates/layouts/app.html (Tasks button)
+- src/main/java/.../task/TaskService.java (isTaskOwner method)
+- src/main/java/.../task/TaskServiceImpl.java (@Service name)
+- src/main/java/.../user/User.java (cascade fix)
+- src/main/java/.../SeedDatabaseCommandRunner.java (@Value annotations)
+- .env.example (env vars)
+- src/test/java/.../LaravelIntermediateTaskListApplicationTests.java (H2 config)
+- src/test/java/.../task/TaskServiceImplTest.java (new)
+- src/test/java/.../user/UserServiceImplTest.java (new)
+- log.txt (tracking)
+- protocol.txt (this file)
