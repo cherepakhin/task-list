@@ -7,26 +7,21 @@
 <div layout:fragment="content">
     <div class="container">
         <!-- New Task Form -->
-        <form th:action="@{/tasks}" method="POST" class="form-horizontal" th:object="${createTaskParameters}">
+        <form th:action="@{/tasks}" method="POST" th:object="${createTaskParameters}">
 
             <div th:replace="fragments/messages :: fieldErrors"></div>
 
             <!-- Task Name -->
             <div class="form-group">
-                <label for="task-name" class="col-sm-3 control-label">Task</label>
-
-                <div class="col-sm-6">
-                    <input type="text" th:field="*{name}" class="form-control">
-                </div>
+                <label for="task-name">Task</label>
+                <input type="text" th:field="*{name}" class="form-control" id="task-name">
             </div>
 
             <!-- Add Task Button -->
             <div class="form-group">
-                <div class="col-sm-offset-3 col-sm-6">
-                    <button type="submit" class="btn btn-default">
-                        <i class="fa fa-plus"></i> Add Task
-                    </button>
-                </div>
+                <button type="submit" class="btn btn-default">
+                    <i class="fa fa-plus"></i> Add Task
+                </button>
             </div>
         </form>
 
@@ -39,13 +34,6 @@
 
                 <div class="panel-body">
                     <table class="table table-striped task-table">
-
-                        <!-- Table Headings -->
-                        <thead>
-                        <th>Task</th>
-                        <th>&nbsp;</th>
-                        </thead>
-
                         <!-- Table Body -->
                         <tbody>
                         <tr th:each="task : ${tasks}">
