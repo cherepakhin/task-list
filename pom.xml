@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.wimdeblauwe.examples</groupId>
 	<artifactId>laravel-intermediate-task-list</artifactId>
-	<version>0.0.1-SNAPSHOT</version>
+	<version>0.0.1</version>
 	<name>laravel-intermediate-task-list</name>
 	<description>Port of the Laravel Intermediate Task List tutorial</description>
 

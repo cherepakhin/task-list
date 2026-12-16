@@ -26,5 +26,15 @@ Java 11.
 mvn package -DskipTests
 
 # Запуск
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk
+export DB_USER=vasi
+export DB_PASSWORD=pass
+export DB_HOST=v
+export DB_PORT=5432
+export DB_NAME=taskdb
 java -jar target/laravel-intermediate-task-list-0.0.1-SNAPSHOT.jar
 ```
+
+Открыть в браузере: [http://127.0.0.1:8080/tasks](http://127.0.0.1:8080/tasks)
+
+User/pass для входа в приложение: `user/pass`.
