@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
       xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
       layout:decorate="~{layouts/app}">
 <body>
@@ -10,7 +11,7 @@
             Your Application's Landing Page.
         </div>
         <div>
-            <h4><a href="/tasks">Tasks</a></h4>
+            <h4><a th:href="@{/tasks}">Tasks</a></h4>
         </div>
     </div>
 </div>
