@@ -21,7 +21,10 @@
 - Project: Laravel Task List port to Spring Boot 2.2.4 + Java 11
 - Stack: Spring Boot 2.2.4, PostgreSQL 12, Spring Data JPA, Flyway, Thymeleaf, Spring Security
 - Architecture: 3 packages (task, user, infrastructure/security)
-- Issues identified:
+-
+
+---
+Issues identified:
   1. Hardcoded DB address (192.168.1.20)
   2. Hardcoded DB credentials (vasi/pass)
   3. Mixed @Autowired style in DatabaseUserDetailsService
@@ -30,9 +33,6 @@
   6. login.html references /password/reset (no such controller)
   7. SeedDatabaseCommandRunner hardcodes user credentials
   8. User orphanRemoval vs direct Task delete inconsistency
-
----
-
 ## User Request 2: Upgrade to Spring Boot 2.5.6
 **User:** "исправь нв Spring Boot 2.5.6"
 
