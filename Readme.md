@@ -17,57 +17,103 @@ Java 11.
 **Список задач**
 ![Tasks](doc/screen3.png)
 
-### Сборка fat JAR для сервера
+---
 
-Проект использует `spring-boot-maven-plugin`, который при `mvn package` собирает **fat JAR** (self-contained executable archive со всеми зависимостями).
+## Развёртывание на Apache2
+
+Приложение размещается по базовому пути `/tasklist`.
+
+### 1. Сборка fat JAR
 
 ```bash
-# Сборка
 mvn package -DskipTests
-
-# Запуск
-export JAVA_HOME=/usr/lib/jvm/java-11-openjdk
-export DB_USER=vasi
-export DB_PASSWORD=pass
-export DB_HOST=v
-export DB_PORT=5432
-export DB_NAME=taskdb
-java -jar target/task_list-0.0.1-SNAPSHOT.jar
 ```
-Открыть в браузере: [http://127.0.0.1:8080/tasks](http://127.0.0.1:8080/tasks)
 
-**Запуск на другом порту** — через `SERVER_PORT`:
+На выходе: `target/task_list-0.0.1.jar`
+
+### 2. Запуск приложения
+
+Создать сервис-файл `/etc/systemd/system/tasklist.service`:
+
+```ini
+[Unit]
+Description=Task List Application
+After=network.target
+
+[Service]
+User=vasi
+Group=vasi
+ExecStart=/usr/bin/java \
+    -Dserver.servlet.context-path=/tasklist \
+    -Dserver.port=8080 \
+    -DDB_HOST=v \
+    -DDB_PORT=5432 \
+    -DDB_NAME=taskdb \
+    -DDB_USER=vasi \
+    -DDB_PASSWORD=pass \
+    -jar /home/vasi/prog/java/spring_mvc/task-list/target/task_list-0.0.1.jar
+SuccessRestartExitStatus=1
+Type=simple
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Включить и запустить:
 
 ```bash
-export JAVA_HOME=/usr/lib/jvm/java-11-openjdk
-export DB_USER=vasi
-export DB_PASSWORD=pass
-export DB_HOST=v
-export DB_PORT=5432
-export DB_NAME=taskdb
-export SERVER_PORT=9090 
-java -jar target/task_list-0.0.1.jar
+sudo systemctl daemon-reload
+sudo systemctl enable tasklist
+sudo systemctl start tasklist
 ```
 
-Открыть в браузере: [http://127.0.0.1:9090/tasks](http://127.0.0.1:9090/tasks)
-
-**Запуск на другом хосте** — `SERVER_ADDRESS` + `SERVER_PORT`:
+Проверить статус:
 
 ```bash
-SERVER_ADDRESS=0.0.0.0 SERVER_PORT=9090 java -jar target/task_list-0.0.1.jar
+sudo systemctl status tasklist
 ```
 
-`SERVER_ADDRESS=0.0.0.0` — слушать все сетевые интерфейсы; `SERVER_ADDRESS=192.168.1.10` — привязаться к конкретному интерфейсу.
+### 3. Настройка Apache2
 
-**Запуск на другом базовом пути** — `SERVER_SERVLET_CONTEXT_PATH`:
+Установить модули проксирования:
 
 ```bash
-SERVER_ADDRESS=0.0.0.0 SERVER_PORT=9090 SERVER_SERVLET_CONTEXT_PATH=/tasklist java -jar target/task_list-0.0.1.jar
+sudo a2enmod proxy proxy_http
 ```
 
-Все эндпоинты станут доступны по пути `/tasklist/...`: `/tasklist/login`, `/tasklist/tasks`, `/tasklist/validation`.
+Создать конфигурацию виртуального хоста `/etc/apache2/sites-available/tasklist.conf`:
 
-User/pass для входа в приложение: `user/pass`.
+```apache
+<VirtualHost *:80>
+    ServerName your-domain.example.com
 
-[http://vasi-note:9090](http://vasi-note:9090)
+    ProxyPreserveHost On
+    ProxyPass /tasklist http://127.0.0.1:8080/tasklist
+    ProxyPassReverse /tasklist http://127.0.0.1:8080/tasklist
 
+    ErrorLog ${APACHE_LOG_DIR}/tasklist-error.log
+    CustomLog ${APACHE_LOG_DIR}/tasklist-access.log combined
+</VirtualHost>
+```
+
+Включить и перезапустить:
+
+```bash
+sudo a2ensite tasklist
+sudo systemctl reload apache2
+```
+
+Приложение будет доступно по адресу: `http://your-domain.example.com/tasklist`
+
+### Переменные окружения
+
+| Переменная | По умолчанию | Описание |
+|---|---|---|
+| `DB_HOST` | localhost | Адрес PostgreSQL |
+| `DB_PORT` | 5432 | Порт PostgreSQL |
+| `DB_NAME` | taskdb | Имя базы данных |
+| `DB_USER` | vasi | Имя пользователя БД |
+| `DB_PASSWORD` | pass | Пароль БД |
+
+Credentials для входа в приложение: `user/pass`.
