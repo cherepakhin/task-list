@@ -35,6 +35,13 @@ export DB_NAME=taskdb
 java -jar target/laravel-intermediate-task-list-0.0.1-SNAPSHOT.jar
 ```
 
+**Запуск на другом порту** — через `SERVER_PORT`:
+
+```bash
+SERVER_PORT=9090 java -jar target/laravel-intermediate-task-list-0.0.1-SNAPSHOT.jar
+```
+
 Открыть в браузере: [http://127.0.0.1:8080/tasks](http://127.0.0.1:8080/tasks)
 
 User/pass для входа в приложение: `user/pass`.
+
