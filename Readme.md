@@ -14,6 +14,3 @@
 
 **Список задач**
 ![Tasks](doc/screen3.png)
-
-**Валидация формы**
-![Validation](doc/screen4.png)
