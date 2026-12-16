@@ -10,7 +10,8 @@
       "Bash(kill *)",
       "Bash(./mvnw *)",
       "Bash(cat *)",
-      "Bash(rm *)"
+      "Bash(rm *)",
+      "Bash(sed *)"
     ]
   },
   "$version": 4
