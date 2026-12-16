@@ -19,6 +19,12 @@ Java 11.
 
 ---
 
+### Скриншоты приложения для мобилы
+
+![login](doc/screen1_mobile.png)
+
+![tasklist](doc/screen2_tasklist.png)
+
 ## Развёртывание на Apache2
 
 Приложение размещается по базовому пути `/tasklist`.
@@ -74,6 +80,7 @@ sudo systemctl start tasklist
 sudo systemctl status tasklist
 ```
 
+Открыть в браузере: [http://localhost:9090/login](http://localhost:9090/login)
 ### 3. Настройка Apache2
 
 Установить модули проксирования:
