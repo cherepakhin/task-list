@@ -11,7 +11,9 @@
       "Bash(./mvnw *)",
       "Bash(cat *)",
       "Bash(rm *)",
-      "Bash(sed *)"
+      "Bash(sed *)",
+      "Bash(git push *)",
+      "Bash(git config *)"
     ]
   },
   "$version": 4
