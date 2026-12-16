@@ -34,14 +34,32 @@ export DB_PORT=5432
 export DB_NAME=taskdb
 java -jar target/laravel-intermediate-task-list-0.0.1-SNAPSHOT.jar
 ```
+Открыть в браузере: [http://127.0.0.1:8080/tasks](http://127.0.0.1:8080/tasks)
 
 **Запуск на другом порту** — через `SERVER_PORT`:
 
 ```bash
-SERVER_PORT=9090 java -jar target/laravel-intermediate-task-list-0.0.1-SNAPSHOT.jar
+export JAVA_HOME=/usr/lib/jvm/java-11-openjdk
+export DB_USER=vasi
+export DB_PASSWORD=pass
+export DB_HOST=v
+export DB_PORT=5432
+export DB_NAME=taskdb
+export SERVER_PORT=9090 
+java -jar target/laravel-intermediate-task-list-0.0.1.jar
 ```
 
-Открыть в браузере: [http://127.0.0.1:8080/tasks](http://127.0.0.1:8080/tasks)
+Открыть в браузере: [http://127.0.0.1:9090/tasks](http://127.0.0.1:9090/tasks)
+
+**Запуск на другом хосте** — `SERVER_ADDRESS` + `SERVER_PORT`:
+
+```bash
+SERVER_ADDRESS=0.0.0.0 SERVER_PORT=9090 java -jar target/laravel-intermediate-task-list-0.0.1.jar
+```
+
+`SERVER_ADDRESS=0.0.0.0` — слушать все сетевые интерфейсы; `SERVER_ADDRESS=192.168.1.10` — привязаться к конкретному интерфейсу.
 
 User/pass для входа в приложение: `user/pass`.
+
+[http://vasi-note:9090](http://vasi-note:9090)
 
