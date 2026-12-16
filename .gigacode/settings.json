@@ -8,7 +8,9 @@
       "Bash(psql *)",
       "Bash(lsof *)",
       "Bash(kill *)",
-      "Bash(./mvnw *)"
+      "Bash(./mvnw *)",
+      "Bash(cat *)",
+      "Bash(rm *)"
     ]
   },
   "$version": 4
