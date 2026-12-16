@@ -9,7 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Optional;
 
-@Service
+@Service("taskService")
 @Transactional
 public class TaskServiceImpl implements TaskService {
     private final TaskRepository repository;
