@@ -18,6 +18,22 @@
 - TaskController: `@PreAuthorize("@taskService.isTaskOwner(#taskId, #userDetails.id)")` instead of `@taskServiceImpl.getTask(...)...`
 - pom.xml: added `spring-boot-starter-validation` (required since SB 2.3+)
 
+**fd541eb** — Add unit tests: TaskServiceImplTest (10 tests), UserServiceImplTest (3 tests), Application context test with H2; add H2 test dependency
+
+**79a1a11** — Remove broken /password/reset link from login.html
+
+**ff58afe** — Make SeedDatabaseCommandRunner credentials configurable via seed.user.* properties
+
+**09e952e** — Fix User/Task cascade: remove orphanRemoval, use PERSIST only (deletion is direct via repository.deleteById)
+
+**60fab3c** — Add Tasks button to navbar linking to /tasks
+
+### Additional fixes
+
+**[latest]** — Fix DELETE /tasks/{id} CSRF error
+- task/index.html: added CSRF hidden input (`${_csrf.parameterName}` / `${_csrf.token}`) to delete form
+- Spring Boot 2.5.x has CSRF protection enabled by default; DELETE forms require the token
+
 ### Issues identified (remaining)
 
 1. ✅ Жёстко закодированный адрес БД — fixed in 4b423ea
