@@ -1,1 +1,1 @@
-scp ./target/laravel-intermediate-task-list-0.0.1.jar vasi@v:/home/vasi/po
+scp ./target/task_list-0.0.1.jar vasi@v:/home/vasi/po

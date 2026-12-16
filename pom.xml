@@ -9,9 +9,9 @@
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.wimdeblauwe.examples</groupId>
-	<artifactId>laravel-intermediate-task-list</artifactId>
+	<artifactId>task_list</artifactId>
 	<version>0.0.1</version>
-	<name>laravel-intermediate-task-list</name>
+	<name>task_list</name>
 	<description>Port of the Laravel Intermediate Task List tutorial</description>
 
 	<properties>
